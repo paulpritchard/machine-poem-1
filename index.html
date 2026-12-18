@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MACHINE POEM #1: A MOK BALLAD FOR PAPER TAPE — Paul Pritchard (1976)</title>
+
+  <!-- Crisp industrial monospace & typewriter fonts with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & VISUAL THEMES
+       ========================================================================== */
+    :root {
+      /* Adjustable unlit filament brightness (30% to 80%, default 50%) */
+      --unlit-opacity: 0.50;
+      /* Fixed row height for pixel-exact scrolling transcript alignment */
+      --readout-row-h: 32px;
+      /* Synchronized vertical scroll transition duration */
+      --scroll-ms: 280ms;
+
+      /* Theme 1: Amber Panel (Default — 1976 Mainframe Charcoal & Warm Amber) */
+      --page-bg: #0b0b09;
+      --page-ink: #ebe1cc;
+      --page-muted: #8a8272;
+
+      --chassis-bg: #121210;
+      --chassis-border: #2a2924;
+      --chassis-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+      --panel-bg: #0a0a08;
+      --panel-border: #282620;
+      --cell-divider: rgba(255, 184, 72, 0.08);
+      --tick-color: rgba(235, 225, 204, 0.34);
+
+      --unlit-color: #d9a452;
+      --lit-color: #ffb020;
+      --lit-glow-1: rgba(255, 176, 32, 0.8);
+      --lit-glow-2: rgba(255, 140, 16, 0.34);
+      --cell-lit-bg: radial-gradient(ellipse at center, rgba(255, 176, 32, 0.16) 0%, rgba(255, 176, 32, 0.04) 75%, transparent 100%);
+
+      --spine-bg: rgba(255, 176, 32, 0.06);
+      --spine-border: rgba(255, 176, 32, 0.28);
+      --bezel-bg: #0f0e0b;
+      --bezel-border: rgba(255, 176, 32, 0.42);
+
+      --connector-line: rgba(255, 176, 32, 0.32);
+      --readout-bg: #0d0d0b;
+      --readout-border: #26251f;
+      --readout-slot-bg: rgba(255, 176, 32, 0.07);
+      --readout-slot-border: rgba(255, 176, 32, 0.26);
+      --readout-past: #c9ab78;
+
+      --ctrl-bg: #151512;
+      --ctrl-border: #2a2923;
+      --btn-bg: #1e1e19;
+      --btn-hover: #292822;
+      --btn-border: #35342c;
+      --btn-active-bg: #ffb020;
+      --btn-active-ink: #11100c;
+      --track-bg: #26251f;
+      --accent: #ffb020;
+
+      --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+      --font-title: 'Courier Prime', 'IBM Plex Mono', monospace;
+    }
+
+    /* Theme 2: Green CRT (Crisp P31 Phosphor Terminal) */
+    body.theme-green {
+      --page-bg: #050a06;
+      --page-ink: #d0f0d8;
+      --page-muted: #668a70;
+
+      --chassis-bg: #09120b;
+      --chassis-border: #1d3323;
+      --chassis-shadow: 0 24px 56px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(80, 255, 130, 0.05);
+
+      --panel-bg: #050c07;
+      --panel-border: #1b3221;
+      --cell-divider: rgba(56, 255, 122, 0.08);
+      --tick-color: rgba(168, 232, 184, 0.34);
+
+      --unlit-color: #4dd87d;
+      --lit-color: #38ff7a;
+      --lit-glow-1: rgba(56, 255, 122, 0.78);
+      --lit-glow-2: rgba(56, 255, 122, 0.32);
+      --cell-lit-bg: radial-gradient(ellipse at center, rgba(56, 255, 122, 0.15) 0%, rgba(56, 255, 122, 0.04) 75%, transparent 100%);
+
+      --spine-bg: rgba(56, 255, 122, 0.06);
+      --spine-border: rgba(56, 255, 122, 0.28);
+      --bezel-bg: #071009;
+      --bezel-border: rgba(56, 255, 122, 0.42);
+
+      --connector-line: rgba(56, 255, 122, 0.32);
+      --readout-bg: #070f09;
+      --readout-border: #1a3020;
+      --readout-slot-bg: rgba(56, 255, 122, 0.07);
+      --readout-slot-border: rgba(56, 255, 122, 0.26);
+      --readout-past: #74d996;
+
+      --ctrl-bg: #0c150e;
+      --ctrl-border: #1d3223;
+      --btn-bg: #122016;
+      --btn-hover: #192c1e;
+      --btn-border: #25422d;
+      --btn-active-bg: #38ff7a;
+      --btn-active-ink: #061209;
+      --track-bg: #1b3121;
+      --accent: #38ff7a;
+    }
+
+    /* Theme 3: Archival Ink (1976 Paper-Tape Cream & Rich Typewriter Ink) */
+    body.theme-ink {
+      --page-bg: #ebe4d5;
+      --page-ink: #1a1816;
+      --page-muted: #6c6457;
+
+      --chassis-bg: #f4efe4;
+      --chassis-border: #cfc6b2;
+      --chassis-shadow: 0 18px 42px rgba(42, 34, 22, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
+      --panel-bg: #faf6ed;
+      --panel-border: #d4cab4;
+      --cell-divider: rgba(26, 24, 22, 0.09);
+      --tick-color: rgba(26, 24, 22, 0.42);
+
+      --unlit-color: #6b665d;
+      --lit-color: #1a1816;
+      --lit-glow-1: rgba(0, 0, 0, 0);
+      --lit-glow-2: rgba(0, 0, 0, 0);
+      --cell-lit-bg: radial-gradient(ellipse at center, rgba(143, 62, 27, 0.12) 0%, rgba(143, 62, 27, 0.04) 80%, transparent 100%);
+
+      --spine-bg: rgba(143, 62, 27, 0.07);
+      --spine-border: rgba(143, 62, 27, 0.3);
+      --bezel-bg: #f1eadb;
+      --bezel-border: rgba(143, 62, 27, 0.42);
+
+      --connector-line: rgba(143, 62, 27, 0.38);
+      --readout-bg: #f6f1e6;
+      --readout-border: #d6ccb6;
+      --readout-slot-bg: rgba(143, 62, 27, 0.07);
+      --readout-slot-border: rgba(143, 62, 27, 0.28);
+      --readout-past: #423d36;
+
+      --ctrl-bg: #f4efe4;
+      --ctrl-border: #d3c9b4;
+      --btn-bg: #fbf8f1;
+      --btn-hover: #ffffff;
+      --btn-border: #c9bfa8;
+      --btn-active-bg: #1a1816;
+      --btn-active-ink: #f8f4ea;
+      --track-bg: #d9d0bc;
+      --accent: #8f3e1b;
+    }
+
+    /* ==========================================================================
+       BASE & PAGE SHELL
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-mono);
+      background-color: var(--page-bg);
+      color: var(--page-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(16px, 2.8vw, 28px) clamp(12px, 2.4vw, 24px) 32px;
+      transition: background-color 220ms ease, color 220ms ease;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       HEADER & THEME SWITCHER
+       ========================================================================== */
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 0 2px;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .poem-title {
+      font-family: var(--font-title);
+      font-size: clamp(15px, 2.2vw, 20px);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.25;
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 2px;
+      width: fit-content;
+    }
+
+    .poem-subtitle {
+      font-family: var(--font-title);
+      font-size: clamp(12px, 1.5vw, 14px);
+      color: var(--page-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .theme-pills {
+      display: inline-flex;
+      background: var(--ctrl-bg);
+      border: 1px solid var(--ctrl-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .theme-pills button {
+      border: none;
+      background: transparent;
+      color: var(--page-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .theme-pills button:hover {
+      color: var(--page-ink);
+      background: rgba(128, 128, 128, 0.12);
+    }
+
+    .theme-pills button.is-selected {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-ink);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       MAIN INSTRUMENT CHASSIS (SIDE-BY-SIDE STAGE)
+       ========================================================================== */
+    .chassis {
+      background: var(--chassis-bg);
+      border: 1px solid var(--chassis-border);
+      border-radius: 14px;
+      padding: clamp(14px, 2.2vw, 22px);
+      box-shadow: var(--chassis-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    /* Subtle CRT scanlines for Amber & Green modes */
+    .chassis::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.13) 0px,
+        rgba(0, 0, 0, 0.13) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.42;
+      transition: opacity 220ms ease;
+    }
+
+    body.theme-ink .chassis::after {
+      opacity: 0;
+    }
+
+    .chassis-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--page-muted);
+      padding: 0 2px;
+    }
+
+    .status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--page-muted);
+      opacity: 0.45;
+      transition: background-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+    }
+
+    .status-led.is-running {
+      background: var(--accent);
+      opacity: 1;
+      box-shadow: 0 0 9px var(--lit-glow-1);
+    }
+
+    /* Side-by-Side Stage Grid */
+    .stage-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 34px 236px;
+      align-items: stretch;
+      min-height: 312px;
+    }
+
+    /* ==========================================================================
+       LEFT PANEL — EXPANDED 24-TRACK ANNUNCIATOR BAR
+       ========================================================================== */
+    .annunciator-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      min-width: 0;
+      padding: 18px 0;
+    }
+
+    .panel-caption {
+      position: absolute;
+      top: 0;
+      left: 2px;
+      right: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--page-muted);
+    }
+
+    .annunciator-unit {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    /* 24-Column Fixed Grid (col 12 = Spine, col 23 = Punctuation Matrix) */
+    .expanded-bar {
+      width: 100%;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) minmax(28px, 1.2fr) repeat(10, minmax(0, 1fr)) minmax(32px, 1.55fr);
+      height: clamp(72px, 9vw, 94px);
+      overflow: hidden;
+      box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.36);
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    body.theme-ink .expanded-bar {
+      box-shadow: inset 0 2px 6px rgba(42, 34, 22, 0.06);
+    }
+
+    .track-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--cell-divider);
+      padding: 4px 1px;
+      min-width: 0;
+      position: relative;
+    }
+
+    .track-cell:last-child {
+      border-right: none;
+    }
+
+    /* Subtle backlit annunciator glow inside active non-spine cells */
+    .track-cell:not(.spine-col)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--cell-lit-bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 75ms ease-out;
+    }
+
+    .track-cell:not(.spine-col).is-active-cell::before {
+      opacity: 1;
+    }
+
+    /* Shared Dull vs. Bright Filament Glyph */
+    .glyph {
+      position: relative;
+      z-index: 1;
+      color: var(--unlit-color);
+      opacity: var(--unlit-opacity);
+      font-weight: 400;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: color 75ms ease-out, opacity 75ms ease-out, text-shadow 75ms ease-out;
+    }
+
+    .glyph.is-lit {
+      color: var(--lit-color);
+      opacity: 1;
+      font-weight: 700;
+      text-shadow: 0 0 8px var(--lit-glow-1), 0 0 18px var(--lit-glow-2);
+    }
+
+    body.theme-ink .glyph.is-lit {
+      text-shadow: none;
+    }
+
+    .single-track .glyph {
+      font-size: clamp(16px, 2.35vw, 28px);
+    }
+
+    /* Column 12: Central Sprocket Spine (literal 'o' always present, filled inside when not a letter) */
+    .track-cell.spine-col {
+      background: var(--spine-bg);
+      border-left: 1px solid var(--spine-border);
+      border-right: 1px solid var(--spine-border);
+    }
+
+    .track-cell.spine-col .glyph {
+      position: relative;
+    }
+
+    .track-cell.spine-col .glyph::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 53.5%;
+      width: 0.36em;
+      height: 0.40em;
+      border-radius: 50%;
+      background: currentColor;
+      transform: translate(-50%, -50%) scale(0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 75ms ease-out, transform 75ms ease-out;
+    }
+
+    .track-cell.spine-col .glyph.is-filled::after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Column 23: Compact 2x3 Punctuation Matrix */
+    .punct-matrix {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      max-width: 44px;
+      max-height: 76px;
+      align-items: center;
+      justify-items: center;
+      padding: 2px 1px;
+    }
+
+    .punct-matrix .glyph {
+      font-size: clamp(9px, 1.2vw, 14px);
+    }
+
+    .punct-matrix .glyph.is-ellipsis {
+      font-size: clamp(8px, 0.95vw, 11px);
+      letter-spacing: -0.08em;
+    }
+
+    /* Hardware Track Index Row & SPINE Marker beneath Bar */
+    .track-ticks {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) minmax(28px, 1.2fr) repeat(10, minmax(0, 1fr)) minmax(32px, 1.55fr);
+      width: 100%;
+      user-select: none;
+    }
+
+    .tick-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: clamp(7px, 0.78vw, 9px);
+      letter-spacing: 0.04em;
+      color: var(--tick-color);
+    }
+
+    .tick-mark {
+      width: 1px;
+      height: 4px;
+      background: var(--tick-color);
+    }
+
+    .tick-cell.is-spine-tick {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .tick-cell.is-spine-tick .tick-mark {
+      height: 6px;
+      width: 2px;
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       HORIZONTAL CONNECTOR / READ-HEAD POINTER
+       ========================================================================== */
+    .stage-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .connector-bridge {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Offset slightly upward to match visual center of bar above tick labels */
+      transform: translateY(-9px);
+    }
+
+    .connector-line {
+      flex: 1;
+      height: 1.5px;
+      background: var(--connector-line);
+    }
+
+    .connector-arrow {
+      font-size: 10px;
+      line-height: 1;
+      color: var(--accent);
+      margin-left: -2px;
+      text-shadow: 0 0 8px var(--lit-glow-1);
+    }
+
+    body.theme-ink .connector-arrow {
+      text-shadow: none;
+    }
+
+    /* ==========================================================================
+       RIGHT PANEL — VERTICALLY SCROLLING PROPER-SPACING TRANSCRIPT
+       ========================================================================== */
+    .readout-panel {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--readout-bg);
+      border: 1px solid var(--readout-border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .readout-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px 6px;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--page-muted);
+      background: linear-gradient(to bottom, var(--readout-bg) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .readout-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 312px;
+      overflow: hidden;
+      /* Soft top gradient fade so scrolled history recedes gently */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 14%, black 34%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 14%, black 34%, black 88%, transparent 100%);
+    }
+
+    /* Highlighted Active Baseline Slot aligned with the Annunciator Bar */
+    .readout-baseline-slot {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: calc(50% - 9px);
+      height: var(--readout-row-h);
+      transform: translateY(-50%);
+      background: var(--readout-slot-bg);
+      border: 1px solid var(--readout-slot-border);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Vertically Translating Line List */
+    .readout-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(50% - 9px);
+      z-index: 2;
+      will-change: transform;
+      transition: transform var(--scroll-ms) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .readout-line {
+      height: var(--readout-row-h);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-title);
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      color: var(--readout-past);
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 220ms ease, color 140ms ease, text-shadow 140ms ease;
+    }
+
+    .readout-line .r-num {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      opacity: 0.42;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .readout-line .r-text {
+      white-space: pre;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Past lines smoothly recede above the active baseline using Unlit Brightness */
+    .readout-line.is-past {
+      opacity: var(--unlit-opacity);
+    }
+
+    .readout-line.is-past:hover {
+      opacity: 0.95;
+      color: var(--page-ink);
+    }
+
+    /* Active line matches the bright glowing annunciator state */
+    .readout-line.is-active {
+      opacity: 1;
+      color: var(--lit-color);
+      font-weight: 700;
+      text-shadow: 0 0 8px var(--lit-glow-1), 0 0 16px var(--lit-glow-2);
+    }
+
+    body.theme-ink .readout-line.is-active {
+      text-shadow: none;
+    }
+
+    .readout-line.is-active .r-num {
+      opacity: 0.85;
+      color: var(--accent);
+    }
+
+    /* Upcoming lines stay hidden until reached */
+    .readout-line.is-future {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE STACKING FOR NARROW SCREENS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: 10px;
+      }
+
+      .annunciator-stage {
+        padding: 22px 0 4px;
+      }
+
+      .stage-connector {
+        height: 18px;
+      }
+
+      .connector-bridge {
+        transform: none;
+        width: 18px;
+        height: 100%;
+        flex-direction: column;
+      }
+
+      .connector-line {
+        width: 1.5px;
+        height: 100%;
+      }
+
+      .connector-arrow {
+        margin-left: 0;
+        margin-top: -3px;
+        transform: rotate(90deg);
+      }
+
+      .readout-viewport {
+        min-height: 184px;
+      }
+
+      .readout-baseline-slot,
+      .readout-track {
+        top: 68%;
+      }
+    }
+
+    /* ==========================================================================
+       TRANSPORT & CONTROL DECK
+       ========================================================================== */
+    .control-deck {
+      background: var(--ctrl-bg);
+      border: 1px solid var(--ctrl-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    /* Interactive Progress Scrubber */
+    .scrubber-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scrubber-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--page-muted);
+    }
+
+    .line-counter {
+      color: var(--page-ink);
+      font-weight: 700;
+    }
+
+    .scrubber-hit {
+      height: 16px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .scrubber-track {
+      width: 100%;
+      height: 6px;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 90ms ease-out;
+    }
+
+    /* Transport Buttons */
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: var(--btn-bg);
+      color: var(--page-ink);
+      border: 1px solid var(--btn-border);
+      border-radius: 8px;
+      padding: 8px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 70ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(1px);
+    }
+
+    .ctrl-btn.is-primary {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-ink);
+      border-color: var(--btn-active-bg);
+      font-weight: 700;
+      min-width: 104px;
+    }
+
+    .ctrl-btn.is-toggled {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-ink);
+      border-color: var(--btn-active-bg);
+      font-weight: 700;
+    }
+
+    /* Sliders Grid */
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 22px;
+    }
+
+    @media (max-width: 600px) {
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--page-muted);
+    }
+
+    .slider-val {
+      color: var(--page-ink);
+      font-weight: 700;
+      text-transform: none;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--ctrl-bg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--ctrl-bg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--page-muted);
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Header with Title, Attribution, and Theme Selector Pills -->
+    <header class="header-bar">
+      <div class="title-group">
+        <h1 class="poem-title">MACHINE POEM #1: A MOK BALLAD FOR PAPER TAPE</h1>
+        <span class="poem-subtitle">— Paul Pritchard (1976)</span>
+      </div>
+
+      <div class="theme-pills" role="group" aria-label="Display Theme">
+        <button id="btnThemeAmber" class="is-selected" type="button">Amber</button>
+        <button id="btnThemeGreen" type="button">Green</button>
+        <button id="btnThemeInk" type="button">Ink</button>
+      </div>
+    </header>
+
+    <!-- Main Kinetic Instrument Chassis -->
+    <section class="chassis" aria-label="Paper Tape Annunciator and Scrolling Readout">
+      <div class="chassis-meta">
+        <span class="status-group">
+          <span id="statusLed" class="status-led" aria-hidden="true"></span>
+          <span id="statusLabel">STANDBY · 24-TRACK BITMASK</span>
+        </span>
+        <span id="frameTag">FRAME 01 / 54</span>
+      </div>
+
+      <!-- Side-by-Side Stage: Left Annunciator + Connector + Right Decoded Tape -->
+      <div class="stage-grid">
+        <!-- LEFT / MAIN PANEL: 24-Track Fixed-Position Annunciator -->
+        <div class="annunciator-stage">
+          <div class="panel-caption">
+            <span>24-TRACK ANNUNCIATOR</span>
+            <span>DULL / BRIGHT</span>
+          </div>
+
+          <div class="annunciator-unit">
+            <div
+              id="expandedBar"
+              class="expanded-bar"
+              role="region"
+              aria-label="24-Track Fixed-Position Annunciator Display"
+              aria-live="polite"
+            ></div>
+
+            <div id="trackTicks" class="track-ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- HORIZONTAL CONNECTOR POINTER -->
+        <div class="stage-connector" aria-hidden="true">
+          <div class="connector-bridge">
+            <span class="connector-line"></span>
+            <span class="connector-arrow">▶</span>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: Vertically Scrolling Proper-Spacing Transcript -->
+        <aside class="readout-panel" aria-label="Decoded Tape Text Readout">
+          <div class="readout-header">
+            <span>DECODED TAPE</span>
+            <span>CLICK LINE</span>
+          </div>
+
+          <div class="readout-viewport">
+            <div class="readout-baseline-slot" aria-hidden="true"></div>
+            <div id="readoutTrack" class="readout-track" role="listbox" aria-label="Poem transcript lines"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Transport & Calibration Control Deck -->
+    <section class="control-deck" aria-label="Playback and Display Controls">
+      <!-- Progress Bar -->
+      <div class="scrubber-block">
+        <div class="scrubber-meta">
+          <span id="lineCounter" class="line-counter">01 / 54</span>
+          <span id="playbackState">PAUSED</span>
+        </div>
+
+        <div
+          id="scrubberHit"
+          class="scrubber-hit"
+          role="slider"
+          tabindex="0"
+          aria-label="Poem line position"
+          aria-valuemin="1"
+          aria-valuemax="54"
+          aria-valuenow="1"
+        >
+          <div class="scrubber-track">
+            <div id="scrubberFill" class="scrubber-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transport Buttons & Utility Toggles -->
+      <div class="transport-row">
+        <div class="btn-group">
+          <button id="btnRestart" class="ctrl-btn" type="button" title="Restart (R)">↺ Restart</button>
+          <button id="btnPrev" class="ctrl-btn" type="button" title="Previous line (← / ↑)">◀ Prev</button>
+          <button id="btnPlayPause" class="ctrl-btn is-primary" type="button" title="Play / Pause (Space)">▶ Play</button>
+          <button id="btnNext" class="ctrl-btn" type="button" title="Next line (→ / ↓)">Next ▶</button>
+        </div>
+
+        <div class="btn-group">
+          <button id="btnLoop" class="ctrl-btn is-toggled" type="button" aria-pressed="true" title="Toggle loop">
+            ⟳ Loop: On
+          </button>
+          <button id="btnSound" class="ctrl-btn" type="button" aria-pressed="false" title="Toggle mechanical relay click">
+            ♪ Relay: Off
+          </button>
+        </div>
+      </div>
+
+      <!-- Cadence & Unlit Brightness Sliders -->
+      <div class="sliders-grid">
+        <div class="slider-group">
+          <div class="slider-label">
+            <label for="cadenceSlider">Speed / Cadence</label>
+            <span id="cadenceVal" class="slider-val">700ms · 1.4/s</span>
+          </div>
+          <input id="cadenceSlider" type="range" min="250" max="1600" step="25" value="700" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label for="unlitSlider">Unlit Brightness</label>
+            <span id="unlitVal" class="slider-val">50%</span>
+          </div>
+          <input id="unlitSlider" type="range" min="30" max="80" step="1" value="50" />
+        </div>
+      </div>
+    </section>
+
+    <footer class="shortcut-hint">
+      Space: Play/Pause · ←/↑ &amp; →/↓: Step line · R: Restart · Click any transcript line or drag progress bar
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         EXACT 54-LINE POEM DATA (MAPPED TO 24 TRACKS: 0..23)
+         ======================================================================== */
+      const POEM = [
+        { text: '"o',          tracks: [0, { col: 12, sym: 'o' }] },
+        { text: 'o',           tracks: [{ col: 12, sym: 'o' }] },
+        { text: 'o',           tracks: [{ col: 12, sym: 'o' }] },
+        { text: "mary o'kane", tracks: [2, 4, 6, 9, { col: 12, sym: 'o' }, 13, 15, 19, 21, 22] },
+        { text: 'you',         tracks: [9, { col: 12, sym: 'o' }, 16] },
+        { text: 'are',         tracks: [4, 6, { col: 12, sym: '●' }, 22] },
+        { text: 'ok.',         tracks: [{ col: 12, sym: 'o' }, 15, { col: 23, sym: '.' }] },
+        { text: 'co-',         tracks: [10, { col: 12, sym: 'o' }, { col: 23, sym: '-' }] },
+        { text: 'me',          tracks: [2, { col: 12, sym: '●' }, 22] },
+        { text: '&',           tracks: [5, { col: 12, sym: '●' }] },
+        { text: 'smoke',       tracks: [1, 2, { col: 12, sym: 'o' }, 15, 22] },
+        { text: 'sm',          tracks: [1, 2, { col: 12, sym: '●' }] },
+        { text: 'mary jane',   tracks: [2, 4, 6, 9, { col: 12, sym: '●' }, 17, 19, 21, 22] },
+        { text: '&',           tracks: [5, { col: 12, sym: '●' }] },
+        { text: 'maybe',       tracks: [2, 4, 9, 11, { col: 12, sym: '●' }, 22] },
+        { text: 'make',        tracks: [2, 4, { col: 12, sym: '●' }, 15, 22] },
+        { text: 'it',          tracks: [{ col: 12, sym: '●' }, 14, 18] },
+        { text: 'like',        tracks: [7, { col: 12, sym: '●' }, 14, 15, 22] },
+        { text: 'a yo-',       tracks: [4, 9, { col: 12, sym: 'o' }, { col: 23, sym: '-' }] },
+        { text: 'yo',          tracks: [9, { col: 12, sym: 'o' }] },
+        { text: 'with',        tracks: [3, { col: 12, sym: '●' }, 14, 18, 20] },
+        { text: 'me"',         tracks: [2, { col: 12, sym: '●' }, 22, { col: 23, sym: '"' }] },
+        { text: 'sd th',       tracks: [1, 8, { col: 12, sym: '●' }, 18, 20] },
+        { text: 'mad',         tracks: [2, 4, 8, { col: 12, sym: '●' }] },
+        { text: 'mach-',       tracks: [2, 4, 10, { col: 12, sym: '●' }, 20, { col: 23, sym: '-' }] },
+        { text: 'ine-',        tracks: [{ col: 12, sym: '●' }, 14, 21, 22, { col: 23, sym: '-' }] },
+        { text: 'man.',        tracks: [2, 4, { col: 12, sym: '●' }, 21, { col: 23, sym: '.' }] },
+        { text: "mary o'kane", tracks: [2, 4, 6, 9, { col: 12, sym: 'o' }, 13, 15, 19, 21, 22] },
+        { text: 'ca-',         tracks: [10, { col: 12, sym: '●' }, 19, { col: 23, sym: '-' }] },
+        { text: 'me.',         tracks: [2, { col: 12, sym: '●' }, 22, { col: 23, sym: '.' }] },
+        { text: '"be',         tracks: [0, 11, { col: 12, sym: '●' }, 22] },
+        { text: 'my',          tracks: [2, 9, { col: 12, sym: '●' }] },
+        { text: 'one,',        tracks: [{ col: 12, sym: 'o' }, 21, 22, { col: 23, sym: ',' }] },
+        { text: 'my o-',       tracks: [2, 9, { col: 12, sym: 'o' }, { col: 23, sym: '-' }] },
+        { text: 'wn,',         tracks: [3, { col: 12, sym: '●' }, 21, { col: 23, sym: ',' }] },
+        { text: 'my',          tracks: [2, 9, { col: 12, sym: '●' }] },
+        { text: 'won',         tracks: [3, { col: 12, sym: 'o' }, 21] },
+        { text: '& on-',       tracks: [5, { col: 12, sym: 'o' }, 21, { col: 23, sym: '-' }] },
+        { text: 'ly',          tracks: [7, 9, { col: 12, sym: '●' }] },
+        { text: 'wo-',         tracks: [3, { col: 12, sym: 'o' }, { col: 23, sym: '-' }] },
+        { text: 'man:',        tracks: [2, 4, { col: 12, sym: '●' }, 21, { col: 23, sym: ':' }] },
+        { text: 'mar-',        tracks: [2, 4, 6, { col: 12, sym: '●' }, { col: 23, sym: '-' }] },
+        { text: 'ry',          tracks: [6, 9, { col: 12, sym: '●' }] },
+        { text: 'me"',         tracks: [2, { col: 12, sym: '●' }, 22, { col: 23, sym: '"' }] },
+        { text: 'sd th',       tracks: [1, 8, { col: 12, sym: '●' }, 18, 20] },
+        { text: 'mad',         tracks: [2, 4, 8, { col: 12, sym: '●' }] },
+        { text: 'mo-',         tracks: [2, { col: 12, sym: 'o' }, { col: 23, sym: '-' }] },
+        { text: 'ron.',        tracks: [6, { col: 12, sym: 'o' }, 21, { col: 23, sym: '.' }] },
+        { text: '"m',          tracks: [0, 2, { col: 12, sym: '●' }] },
+        { text: 'm',           tracks: [2, { col: 12, sym: '●' }] },
+        { text: 'm...',        tracks: [2, { col: 12, sym: '●' }, { col: 23, sym: '...' }] },
+        { text: 'ok"',         tracks: [{ col: 12, sym: 'o' }, 15, { col: 23, sym: '"' }] },
+        { text: 'sd',          tracks: [1, 8, { col: 12, sym: '●' }] },
+        { text: "mary o'kane.", tracks: [2, 4, 6, 9, { col: 12, sym: 'o' }, 13, 15, 19, 21, 22, { col: 23, sym: '.' }] }
+      ];
+
+      /* ========================================================================
+         24-TRACK FIXED-POSITION SCHEMA (0..23)
+         ======================================================================== */
+      const TRACK_SCHEMA = [
+        { type: 'single', ch: '"' },
+        { type: 'single', ch: 's' },
+        { type: 'single', ch: 'm' },
+        { type: 'single', ch: 'w' },
+        { type: 'single', ch: 'a' },
+        { type: 'single', ch: '&' },
+        { type: 'single', ch: 'r' },
+        { type: 'single', ch: 'l' },
+        { type: 'single', ch: 'd' },
+        { type: 'single', ch: 'y' },
+        { type: 'single', ch: 'c' },
+        { type: 'single', ch: 'b' },
+        { type: 'spine',  ch: 'o' },
+        { type: 'single', ch: "'" },
+        { type: 'single', ch: 'i' },
+        { type: 'single', ch: 'k' },
+        { type: 'single', ch: 'u' },
+        { type: 'single', ch: 'j' },
+        { type: 'single', ch: 't' },
+        { type: 'single', ch: 'a' },
+        { type: 'single', ch: 'h' },
+        { type: 'single', ch: 'n' },
+        { type: 'single', ch: 'e' },
+        { type: 'punct',  chars: ['-', '"', '.', ',', ':', '...'] }
+      ];
+
+      const ROW_HEIGHT = 32;
+      const LOOP_PAUSE_MS = 1800;
+
+      /* ========================================================================
+         APPLICATION STATE
+         ======================================================================== */
+      const state = {
+        index: 0,
+        isPlaying: false,
+        loop: true,
+        cadenceMs: 700,
+        unlitPct: 50,
+        theme: 'amber',        // 'amber' | 'green' | 'ink'
+        soundEnabled: false,
+        timerId: null,
+        inLoopPause: false
+      };
+
+      /* ========================================================================
+         DOM REFERENCES
+         ======================================================================== */
+      const expandedBar = document.getElementById('expandedBar');
+      const trackTicks = document.getElementById('trackTicks');
+      const readoutTrack = document.getElementById('readoutTrack');
+
+      const statusLed = document.getElementById('statusLed');
+      const statusLabel = document.getElementById('statusLabel');
+      const frameTag = document.getElementById('frameTag');
+
+      const lineCounter = document.getElementById('lineCounter');
+      const playbackState = document.getElementById('playbackState');
+      const scrubberHit = document.getElementById('scrubberHit');
+      const scrubberFill = document.getElementById('scrubberFill');
+
+      const btnThemeAmber = document.getElementById('btnThemeAmber');
+      const btnThemeGreen = document.getElementById('btnThemeGreen');
+      const btnThemeInk = document.getElementById('btnThemeInk');
+
+      const btnRestart = document.getElementById('btnRestart');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const btnNext = document.getElementById('btnNext');
+      const btnLoop = document.getElementById('btnLoop');
+      const btnSound = document.getElementById('btnSound');
+
+      const cadenceSlider = document.getElementById('cadenceSlider');
+      const cadenceVal = document.getElementById('cadenceVal');
+      const unlitSlider = document.getElementById('unlitSlider');
+      const unlitVal = document.getElementById('unlitVal');
+
+      // Cached DOM handles for instant zero-layout-thrash updates
+      const trackRefs = [];
+      const readoutLineEls = [];
+
+      /* ========================================================================
+         SYNTHESIZED WEB AUDIO MECHANICAL RELAY CLICK (MUTED BY DEFAULT)
+         ======================================================================== */
+      let audioCtx = null;
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // Audio unavailable in this browser context
+        }
+      }
+
+      function playRelayClick() {
+        if (!state.soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        try {
+          const now = audioCtx.currentTime;
+
+          // Short filtered noise burst for relay contact snap
+          const len = Math.floor(audioCtx.sampleRate * 0.013);
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buf;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(state.theme === 'ink' ? 1650 : 2350, now);
+          filter.Q.setValueAtTime(2.6, now);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.013);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+
+          // Subtle low solenoid body pulse
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(185, now);
+          osc.frequency.exponentialRampToValueAtTime(68, now + 0.018);
+
+          oscGain.gain.setValueAtTime(0.065, now);
+          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+
+          osc.connect(oscGain);
+          oscGain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.02);
+        } catch (err) {
+          // Safely ignore audio playback errors
+        }
+      }
+
+      /* ========================================================================
+         BUILD 24-TRACK ANNUNCIATOR, HARDWARE TICKS, & SCROLLING TRANSCRIPT
+         ======================================================================== */
+      function buildAnnunciator() {
+        expandedBar.innerHTML = '';
+        trackTicks.innerHTML = '';
+        trackRefs.length = 0;
+
+        TRACK_SCHEMA.forEach((spec, idx) => {
+          const cell = document.createElement('div');
+          cell.className = 'track-cell';
+
+          if (spec.type === 'single') {
+            cell.classList.add('single-track');
+            const glyph = document.createElement('span');
+            glyph.className = 'glyph';
+            glyph.textContent = spec.ch;
+            cell.appendChild(glyph);
+            trackRefs.push({ type: 'single', el: glyph, cell });
+          } else if (spec.type === 'spine') {
+            cell.classList.add('spine-col', 'single-track');
+            const glyph = document.createElement('span');
+            glyph.className = 'glyph';
+            glyph.textContent = spec.ch;
+            cell.appendChild(glyph);
+            trackRefs.push({ type: 'spine', el: glyph, cell });
+          } else if (spec.type === 'punct') {
+            const matrix = document.createElement('div');
+            matrix.className = 'punct-matrix';
+            const map = {};
+            spec.chars.forEach((ch) => {
+              const glyph = document.createElement('span');
+              glyph.className = ch === '...' ? 'glyph is-ellipsis' : 'glyph';
+              glyph.textContent = ch;
+              matrix.appendChild(glyph);
+              map[ch] = glyph;
+            });
+            cell.appendChild(matrix);
+            trackRefs.push({ type: 'map', map, cell });
+          }
+
+          expandedBar.appendChild(cell);
+
+          // Build subtle hardware tick & index label beneath each track
+          const tick = document.createElement('div');
+          tick.className = idx === 12 ? 'tick-cell is-spine-tick' : 'tick-cell';
+
+          const mark = document.createElement('span');
+          mark.className = 'tick-mark';
+          const label = document.createElement('span');
+          label.textContent = idx === 12 ? 'SPINE' : String(idx + 1).padStart(2, '0');
+
+          tick.appendChild(mark);
+          tick.appendChild(label);
+          trackTicks.appendChild(tick);
+        });
+      }
+
+      function buildReadoutTranscript() {
+        readoutTrack.innerHTML = '';
+        readoutLineEls.length = 0;
+
+        POEM.forEach((line, idx) => {
+          const row = document.createElement('div');
+          row.className = 'readout-line';
+          row.setAttribute('role', 'option');
+          row.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+          row.dataset.index = String(idx);
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'r-text';
+          textSpan.textContent = line.text;
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'r-num';
+          numSpan.textContent = String(idx + 1).padStart(2, '0');
+
+          row.appendChild(textSpan);
+          row.appendChild(numSpan);
+
+          // Clicking any visible line jumps playback directly to that line
+          row.addEventListener('click', () => {
+            stepTo(idx, true);
+          });
+
+          readoutTrack.appendChild(row);
+          readoutLineEls.push(row);
+        });
+      }
+
+      /* ========================================================================
+         RENDER CURRENT LINE (ANNUNCIATOR + SCROLLING TRANSCRIPT + HUD)
+         ======================================================================== */
+      function render(withSound = false) {
+        const line = POEM[state.index];
+
+        // 1. Extinguish all 24 tracks first
+        for (let i = 0; i < trackRefs.length; i++) {
+          const ref = trackRefs[i];
+          ref.cell.classList.remove('is-active-cell');
+          if (ref.type === 'single') {
+            ref.el.classList.remove('is-lit');
+          } else if (ref.type === 'spine') {
+            ref.el.classList.remove('is-lit', 'is-filled');
+          } else {
+            const keys = Object.keys(ref.map);
+            for (let k = 0; k < keys.length; k++) {
+              ref.map[keys[k]].classList.remove('is-lit');
+            }
+          }
+        }
+
+        // 2. Illuminate active tracks for the current line
+        for (let i = 0; i < line.tracks.length; i++) {
+          const item = line.tracks[i];
+          if (typeof item === 'number') {
+            const ref = trackRefs[item];
+            if (ref && ref.type === 'single') {
+              ref.el.classList.add('is-lit');
+              ref.cell.classList.add('is-active-cell');
+            }
+          } else if (item && typeof item === 'object') {
+            const ref = trackRefs[item.col];
+            if (ref && ref.type === 'spine') {
+              const isFilled = item.sym === '●';
+              ref.el.classList.add('is-lit');
+              ref.el.classList.toggle('is-filled', isFilled);
+            } else if (ref && ref.type === 'map' && ref.map[item.sym]) {
+              ref.map[item.sym].classList.add('is-lit');
+              ref.cell.classList.add('is-active-cell');
+            }
+          }
+        }
+
+        // 2. Illuminate active tracks for the current line
+        for (let i = 0; i < line.tracks.length; i++) {
+          const item = line.tracks[i];
+          if (typeof item === 'number') {
+            const ref = trackRefs[item];
+            if (ref && ref.type === 'single') {
+              ref.el.classList.add('is-lit');
+            }
+          } else if (item && typeof item === 'object') {
+            const ref = trackRefs[item.col];
+            if (ref && ref.type === 'spine') {
+              const isFilled = item.sym === '●';
+              ref.el.classList.add('is-lit');
+              ref.el.classList.toggle('is-filled', isFilled);
+            } else if (ref && ref.type === 'map' && ref.map[item.sym]) {
+              ref.map[item.sym].classList.add('is-lit');
+            }
+          }
+        }
+
+        // 3. Synchronize vertically scrolling proper-spacing transcript
+        const offsetY = -(state.index * ROW_HEIGHT + ROW_HEIGHT / 2);
+        readoutTrack.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+
+        for (let i = 0; i < readoutLineEls.length; i++) {
+          const el = readoutLineEls[i];
+          const isActive = i === state.index;
+          const isPast = i < state.index;
+          const isFuture = i > state.index;
+
+          el.classList.toggle('is-active', isActive);
+          el.classList.toggle('is-past', isPast);
+          el.classList.toggle('is-future', isFuture);
+          el.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+
+        // 4. Update counters, scrubber, & playback status
+        const num = String(state.index + 1).padStart(2, '0');
+        lineCounter.textContent = `${num} / ${POEM.length}`;
+        frameTag.textContent = `FRAME ${num} / ${POEM.length}`;
+
+        const pct = (state.index / (POEM.length - 1)) * 100;
+        scrubberFill.style.width = `${pct}%`;
+        scrubberHit.setAttribute('aria-valuenow', String(state.index + 1));
+
+        statusLed.classList.toggle('is-running', state.isPlaying);
+        if (state.isPlaying) {
+          btnPlayPause.textContent = '❚❚ Pause';
+          playbackState.textContent = state.inLoopPause ? 'END OF TAPE · LOOPING' : 'RUNNING';
+          statusLabel.textContent = state.inLoopPause ? 'END OF TAPE · REWINDING' : 'ACTIVE · READING TAPE';
+        } else {
+          btnPlayPause.textContent = '▶ Play';
+          playbackState.textContent = state.index === POEM.length - 1 ? 'END OF TAPE' : 'PAUSED';
+          statusLabel.textContent = 'STANDBY · 24-TRACK BITMASK';
+        }
+
+        if (withSound) {
+          playRelayClick();
+        }
+      }
+
+      /* ========================================================================
+         PLAYBACK ENGINE
+         ======================================================================== */
+      function clearTimer() {
+        if (state.timerId !== null) {
+          clearTimeout(state.timerId);
+          state.timerId = null;
+        }
+        state.inLoopPause = false;
+      }
+
+      function scheduleNext() {
+        clearTimer();
+        if (!state.isPlaying) return;
+
+        if (state.index === POEM.length - 1) {
+          if (!state.loop) {
+            state.isPlaying = false;
+            render(false);
+            return;
+          }
+          state.inLoopPause = true;
+          render(false);
+          state.timerId = setTimeout(() => {
+            if (!state.isPlaying) return;
+            state.inLoopPause = false;
+            state.index = 0;
+            render(true);
+            scheduleNext();
+          }, LOOP_PAUSE_MS);
+        } else {
+          state.timerId = setTimeout(() => {
+            if (!state.isPlaying) return;
+            state.index += 1;
+            render(true);
+            scheduleNext();
+          }, state.cadenceMs);
+        }
+      }
+
+      function play() {
+        if (state.isPlaying) return;
+        if (state.index === POEM.length - 1 && !state.loop) {
+          state.index = 0;
+        }
+        state.isPlaying = true;
+        render(false);
+        scheduleNext();
+      }
+
+      function pause() {
+        if (!state.isPlaying) return;
+        state.isPlaying = false;
+        clearTimer();
+        render(false);
+      }
+
+      function togglePlay() {
+        if (state.isPlaying) pause();
+        else play();
+      }
+
+      function stepTo(targetIdx, withSound = true) {
+        const clamped = Math.max(0, Math.min(POEM.length - 1, targetIdx));
+        if (clamped === state.index) return;
+        state.index = clamped;
+        render(withSound);
+        if (state.isPlaying) {
+          scheduleNext();
+        }
+      }
+
+      function stepDelta(delta) {
+        const nextIdx = (state.index + delta + POEM.length) % POEM.length;
+        stepTo(nextIdx, true);
+      }
+
+      function restart() {
+        state.index = 0;
+        render(true);
+        if (state.isPlaying) {
+          scheduleNext();
+        }
+      }
+
+      /* ========================================================================
+         THEME & SLIDER CALIBRATION
+         ======================================================================== */
+      function setTheme(theme) {
+        state.theme = theme;
+        document.body.classList.remove('theme-green', 'theme-ink');
+        if (theme === 'green') document.body.classList.add('theme-green');
+        if (theme === 'ink') document.body.classList.add('theme-ink');
+
+        btnThemeAmber.classList.toggle('is-selected', theme === 'amber');
+        btnThemeGreen.classList.toggle('is-selected', theme === 'green');
+        btnThemeInk.classList.toggle('is-selected', theme === 'ink');
+      }
+
+      function syncCadence() {
+        const lps = (1000 / state.cadenceMs).toFixed(1);
+        cadenceVal.textContent = `${state.cadenceMs}ms · ${lps}/s`;
+        // Keep vertical scroll animation proportional to playback cadence
+        const scrollMs = Math.min(360, Math.max(120, Math.round(state.cadenceMs * 0.42)));
+        document.documentElement.style.setProperty('--scroll-ms', `${scrollMs}ms`);
+      }
+
+      function syncUnlitBrightness() {
+        document.documentElement.style.setProperty('--unlit-opacity', (state.unlitPct / 100).toFixed(2));
+        unlitVal.textContent = `${state.unlitPct}%`;
+      }
+
+      /* ========================================================================
+         EVENT LISTENERS
+         ======================================================================== */
+      btnThemeAmber.addEventListener('click', () => setTheme('amber'));
+      btnThemeGreen.addEventListener('click', () => setTheme('green'));
+      btnThemeInk.addEventListener('click', () => setTheme('ink'));
+
+      btnPlayPause.addEventListener('click', togglePlay);
+      btnPrev.addEventListener('click', () => stepDelta(-1));
+      btnNext.addEventListener('click', () => stepDelta(1));
+      btnRestart.addEventListener('click', restart);
+
+      btnLoop.addEventListener('click', () => {
+        state.loop = !state.loop;
+        btnLoop.classList.toggle('is-toggled', state.loop);
+        btnLoop.setAttribute('aria-pressed', String(state.loop));
+        btnLoop.textContent = state.loop ? '⟳ Loop: On' : '⟳ Loop: Off';
+      });
+
+      btnSound.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        btnSound.classList.toggle('is-toggled', state.soundEnabled);
+        btnSound.setAttribute('aria-pressed', String(state.soundEnabled));
+        btnSound.textContent = state.soundEnabled ? '♪ Relay: On' : '♪ Relay: Off';
+        if (state.soundEnabled) playRelayClick();
+      });
+
+      cadenceSlider.addEventListener('input', (e) => {
+        state.cadenceMs = Number(e.target.value);
+        syncCadence();
+        if (state.isPlaying && !state.inLoopPause) {
+          scheduleNext();
+        }
+      });
+
+      unlitSlider.addEventListener('input', (e) => {
+        state.unlitPct = Number(e.target.value);
+        syncUnlitBrightness();
+      });
+
+      // Clickable & draggable progress bar
+      function scrubFromClientX(clientX) {
+        const rect = scrubberHit.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const target = Math.round(ratio * (POEM.length - 1));
+        stepTo(target, false);
+      }
+
+      let isScrubbing = false;
+      scrubberHit.addEventListener('pointerdown', (e) => {
+        isScrubbing = true;
+        scrubberHit.setPointerCapture(e.pointerId);
+        scrubFromClientX(e.clientX);
+      });
+
+      scrubberHit.addEventListener('pointermove', (e) => {
+        if (!isScrubbing) return;
+        scrubFromClientX(e.clientX);
+      });
+
+      scrubberHit.addEventListener('pointerup', (e) => {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        try {
+          scrubberHit.releasePointerCapture(e.pointerId);
+        } catch (err) {
+          // Ignore if already released
+        }
+      });
+
+      scrubberHit.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          stepDelta(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          stepDelta(-1);
+        }
+      });
+
+      // Global keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        const active = document.activeElement;
+        const onControl = active === cadenceSlider || active === unlitSlider || active === scrubberHit;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlay();
+          return;
+        }
+
+        if (onControl) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          stepDelta(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          stepDelta(-1);
+        } else if (e.key === 'r' || e.key === 'R' || e.key === 'Home') {
+          e.preventDefault();
+          restart();
+        }
+      });
+
+      /* ========================================================================
+         INITIALIZATION
+         ======================================================================== */
+      buildAnnunciator();
+      buildReadoutTranscript();
+      syncCadence();
+      syncUnlitBrightness();
+      setTheme('amber');
+      render(false);
+    })();
+  </script>
+</body>
+</html>
